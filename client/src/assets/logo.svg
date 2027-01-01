@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="heartFill" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#ff5d52"/>
+      <stop offset="0.55" stop-color="#f23e39"/>
+      <stop offset="1" stop-color="#d7262b"/>
+    </linearGradient>
+    <linearGradient id="tealFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2ab6d9"/>
+      <stop offset="1" stop-color="#0d86ab"/>
+    </linearGradient>
+    <clipPath id="heartClip">
+      <path d="M252 362C252 362 70 258 70 152C70 96 114 58 164 58C200 58 232 80 252 112C272 80 304 58 340 58C390 58 434 96 434 152C434 258 252 362 252 362Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Heart -->
+  <path d="M252 362C252 362 70 258 70 152C70 96 114 58 164 58C200 58 232 80 252 112C272 80 304 58 340 58C390 58 434 96 434 152C434 258 252 362 252 362Z" fill="url(#heartFill)"/>
+  <g clip-path="url(#heartClip)">
+    <path d="M96 150C96 106 130 76 170 76C186 76 200 80 212 88C190 98 160 128 148 178C136 224 148 270 176 312C136 300 96 260 96 206Z" fill="#ff8377" opacity="0.55"/>
+    <path d="M118 146C120 110 144 88 172 86" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.92"/>
+    <circle cx="120" cy="180" r="8" fill="#ffffff" opacity="0.92"/>
+    <circle cx="338" cy="140" r="6" fill="#ffffff" opacity="0.9"/>
+    <circle cx="354" cy="162" r="4.5" fill="#ffffff" opacity="0.9"/>
+  </g>
+  <path d="M252 362C252 362 70 258 70 152C70 96 114 58 164 58C200 58 232 80 252 112C272 80 304 58 340 58C390 58 434 96 434 152C434 258 252 362 252 362Z" stroke="#1b2a6b" stroke-width="15" stroke-linejoin="round"/>
+
+  <!-- Stethoscope: binaural tubes (cream with navy outline) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M336 98C296 86 266 108 258 146C250 184 254 220 266 248" stroke="#1b2a6b" stroke-width="21"/>
+    <path d="M336 98C296 86 266 108 258 146C250 184 254 220 266 248" stroke="#fdf6e6" stroke-width="11"/>
+    <path d="M392 118C430 142 446 196 424 238C412 260 392 274 374 282" stroke="#1b2a6b" stroke-width="21"/>
+    <path d="M392 118C430 142 446 196 424 238C412 260 392 274 374 282" stroke="#fdf6e6" stroke-width="11"/>
+  </g>
+
+  <!-- Stethoscope: chest tube + loop -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M266 248C262 296 226 338 176 350C126 362 92 332 104 300C114 274 152 270 180 294C212 322 232 372 268 402C316 442 386 434 416 400" stroke="#1b2a6b" stroke-width="29"/>
+    <path d="M266 248C262 296 226 338 176 350C126 362 92 332 104 300C114 274 152 270 180 294C212 322 232 372 268 402C316 442 386 434 416 400" stroke="url(#tealFill)" stroke-width="17"/>
+  </g>
+
+  <!-- Stethoscope: connector U between the two junctions -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M266 248C272 288 300 312 336 312C362 312 380 298 374 282" stroke="#1b2a6b" stroke-width="27"/>
+    <path d="M266 248C272 288 300 312 336 312C362 312 380 298 374 282" stroke="url(#tealFill)" stroke-width="15"/>
+  </g>
+
+  <!-- Earpieces -->
+  <g stroke="#1b2a6b" stroke-width="8">
+    <rect x="314" y="76" width="38" height="24" rx="12" transform="rotate(-28 333 88)" fill="#ef4b46"/>
+    <rect x="374" y="98" width="38" height="24" rx="12" transform="rotate(32 393 110)" fill="#ef4b46"/>
+  </g>
+
+  <!-- Chest piece -->
+  <g transform="translate(424 372)">
+    <path d="M-10 34L-8 46" stroke="#1b2a6b" stroke-width="18" stroke-linecap="round"/>
+    <path d="M-10 34L-8 46" stroke="url(#tealFill)" stroke-width="9" stroke-linecap="round"/>
+    <circle r="52" fill="#fbe9df" stroke="#1b2a6b" stroke-width="11"/>
+    <circle r="34" fill="#fff8f2" stroke="#1b2a6b" stroke-width="7"/>
+    <circle r="21" fill="#f6a04d" stroke="#1b2a6b" stroke-width="6"/>
+    <circle cx="-7" cy="-7" r="5" fill="#ffd08a"/>
+  </g>
+</svg>

@@ -1,0 +1,160 @@
+// Arogya Mitra database schema
+// Block 3: User (accounts).
+// Block 7: health profile, saved locations, chat history, reminders, ASHA workers and health news.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  fullName     String
+  email        String   @unique
+  mobile       String   @unique
+  state        String
+  district     String
+  taluk        String
+  village      String
+  pincode      String
+  passwordHash String
+  latitude     Float?
+  longitude    Float?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  profile      HealthProfile?
+  locations    UserLocation[]
+  queries      HealthQuery[]
+  reminders    HealthReminder[]
+  ashaRequests AshaRequest[]
+}
+
+// Extra health details the user can fill in (block 10 page, model ready here).
+model HealthProfile {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  bloodGroup            String?
+  allergies             String?
+  conditions            String?
+  medications           String?
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Places a user saves for "nearby" searches.
+model UserLocation {
+  id        String   @id @default(cuid())
+  userId    String
+  label     String
+  latitude  Float
+  longitude Float
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// One chat question asked to the voice assistant.
+model HealthQuery {
+  id        String   @id @default(cuid())
+  userId    String
+  question  String
+  language  String
+  createdAt DateTime @default(now())
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  response HealthResponse?
+
+  @@index([userId, createdAt])
+}
+
+// The answer given for a question.
+model HealthResponse {
+  id        String   @id @default(cuid())
+  queryId   String   @unique
+  answer    String
+  language  String
+  source    String   @default("gemini")
+  createdAt DateTime @default(now())
+
+  query HealthQuery @relation(fields: [queryId], references: [id], onDelete: Cascade)
+}
+
+// Medicine or check-up reminders (page comes in block 9).
+model HealthReminder {
+  id         String    @id @default(cuid())
+  userId     String
+  title      String
+  type       String    @default("medicine")
+  note       String?
+  time       String
+  repeat     String    @default("daily")
+  active     Boolean   @default(true)
+  lastDoneAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ASHA worker directory (sample data; page comes in block 10).
+// Model name is AshaWorker so the Prisma client reads db.ashaWorker.
+model AshaWorker {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String?
+  role      String   @default("ASHA")
+  village   String
+  taluk     String
+  district  String
+  pincode   String?
+  createdAt DateTime @default(now())
+
+  requests AshaRequest[]
+
+  @@map("ASHAWorker")
+  @@index([district, taluk])
+}
+
+// A user's request to contact an ASHA worker.
+model AshaRequest {
+  id        String   @id @default(cuid())
+  userId    String
+  workerId  String?
+  reason    String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+
+  user   User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  worker AshaWorker? @relation(fields: [workerId], references: [id], onDelete: SetNull)
+
+  @@map("ASHARequest")
+  @@index([userId])
+}
+
+// Cached health news items (page comes in block 11).
+model HealthNews {
+  id          String    @id @default(cuid())
+  title       String
+  summary     String
+  sourceName  String?
+  sourceUrl   String
+  language    String    @default("en")
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([language, createdAt])
+}
