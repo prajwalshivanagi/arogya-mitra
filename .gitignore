@@ -1,8 +1,25 @@
-﻿node_modules/
+# Dependencies
+node_modules/
+
+# Env files (never commit keys)
 .env
-.env.local
-.next/
+.env.*
+!.env.example
+
+# Build output
 dist/
 build/
-__pycache__/
-venv/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Prisma generated
+server/src/generated/
